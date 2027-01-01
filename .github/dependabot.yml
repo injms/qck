@@ -8,6 +8,11 @@ updates:
     time: "12:00"
   cooldown:
     default-days: 7
+  commit-message:
+    prefix: "👊 "
+  pull-request-branch-name:
+    branch-name-case: "lowercase"
+    word-separator: "-"
 
 - package-ecosystem: "github-actions"
   directory: "/"
@@ -16,3 +21,8 @@ updates:
     time: "12:00"
   cooldown:
     default-days: 7
+  commit-message:
+    prefix: "👊"
+  pull-request-branch-name:
+    branch-name-case: "lowercase"
+    word-separator: "-"
