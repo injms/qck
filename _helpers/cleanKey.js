@@ -10,7 +10,7 @@ import site from '../_data/site.js'
  * @returns {string} the generated key
  */
 const cleanKey = (string) => {
-  return path.normalize(string.trim()) // normalises the path by removing the `./` at the base, allowing for easier splitting.
+  return path.normalize('/' + string.trim()) // normalises the path by removing `../` or `./` at the base, allowing for easier splitting.
     .split(path.sep)
     .filter(Boolean)
     .filter(folder => folder !== site.basePagesFolder) // removes the base folder from the path - all items are in this folder, so having it at the start of the key is redundant.
