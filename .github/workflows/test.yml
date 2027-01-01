@@ -1,10 +1,10 @@
-name: Run tests
+name: Run linting and tests
 
 on:
  - push
 
 jobs:
-  localisation-tests:
+  linting-and-tests:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
@@ -14,4 +14,5 @@ jobs:
         cache: npm
     - run: npm ci --include=optional
     - run: ELEVENTY_PLACEHOLDER=true npm run build # Build using placeholder content
+    - run: npm run lint
     - run: npm run test:runner # Run test set for running in this workflow
